@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cute IQ Quiz</title>
+<style>
+    body {
+        font-family: "Comic Sans MS", cursive, sans-serif;
+        background: linear-gradient(135deg, #ffd6e8, #e0f7fa);
+        text-align: center;
+        padding: 20px;
+    }
+
+    h1 {
+        color: #ff5fa2;
+    }
+
+    .container {
+        background: white;
+        border-radius: 20px;
+        padding: 20px;
+        max-width: 600px;
+        margin: auto;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    button {
+        background: #ff9ecf;
+        border: none;
+        border-radius: 15px;
+        padding: 10px 18px;
+        margin: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        background: #ff5fa2;
+        color: white;
+    }
+
+    .option {
+        display: block;
+        width: 80%;
+        margin: 10px auto;
+    }
+
+    .reward {
+        margin-top: 15px;
+        font-size: 18px;
+        color: #4caf50;
+    }
+
+    .hidden {
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<h1>🧠 Cute IQ Quiz 💖</h1>
+
+<div class="container">
+
+    <!-- Category Selection -->
+    <div id="categoryScreen">
+        <h2>Choose a question type 🌈</h2>
+        <button onclick="startQuiz('art')">🎨 Art</button>
+        <button onclick="startQuiz('science')">🔬 Science</button>
+        <button onclick="startQuiz('history')">🏺 History</button>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quizScreen" class="hidden">
+        <h2 id="questionText"></h2>
+        <div id="options"></div>
+        <div class="reward" id="rewardText"></div>
+        <button onclick="nextQuestion()">Next ➡️</button>
+    </div>
+
+    <!-- End Screen -->
+    <div id="endScreen" class="hidden">
+        <h2>🎉 Quiz Completed!</h2>
+        <p>You did amazing! 🌟</p>
+        <button onclick="location.reload()">Play Again 💕</button>
+    </div>
+
+</div>
+
+<script>
+const quizzes = {
+    art: [
+        { q: "Which color is made by mixing red and blue?", o: ["Green", "Purple", "Orange"], a: 1 },
+        { q: "Who painted the Mona Lisa?", o: ["Van Gogh", "Picasso", "Leonardo da Vinci"], a: 2 },
+        { q: "How many primary colors are there?", o: ["3", "5", "7"], a: 0 },
+        { q: "Which art uses clay?", o: ["Sculpture", "Painting", "Photography"], a: 0 },
+        { q: "Which tool is used to draw?", o: ["Brush", "Pencil", "Hammer"], a: 1 }
+    ],
+    science: [
+        { q: "What planet do we live on?", o: ["Mars", "Earth", "Venus"], a: 1 },
+        { q: "Water freezes at?", o: ["0°C", "50°C", "100°C"], a: 0 },
+        { q: "Which gas do plants need?", o: ["Oxygen", "Carbon Dioxide", "Nitrogen"], a: 1 },
+        { q: "What do we breathe?", o: ["Smoke", "Air", "Water"], a: 1 },
+        { q: "Which organ pumps blood?", o: ["Brain", "Heart", "Lungs"], a: 1 }
+    ],
+    history: [
+        { q: "Who was the first President of the USA?", o: ["Lincoln", "Washington", "Jefferson"], a: 1 },
+        { q: "Which came first?", o: ["Stone Age", "Iron Age", "Modern Age"], a: 0 },
+        { q: "Who built the pyramids?", o: ["Romans", "Greeks", "Egyptians"], a: 2 },
+        { q: "Which is an ancient civilization?", o: ["Maya", "USA", "Canada"], a: 0 },
+        { q: "Who discovered America (school answer)?", o: ["Columbus", "Newton", "Einstein"], a: 0 }
+    ]
+};
+
+const rewards = [
+    "🌸 Sweet brain power!",
+    "✨ You're doing great!",
+    "💖 Cute and clever!",
+    "🌈 Smart choice!",
+    "⭐ Brain level up!"
+];
+
+let currentCategory = "";
+let currentQuestion = 0;
+
+function startQuiz(category) {
+    currentCategory = category;
+    currentQuestion = 0;
+    document.getElementById("categoryScreen").classList.add("hidden");
+    document.getElementById("quizScreen").classList.remove("hidden");
+    loadQuestion();
+}
+
+function loadQuestion() {
+    const q = quizzes[currentCategory][currentQuestion];
+    document.getElementById("questionText").innerText = q.q;
+    document.getElementById("rewardText").innerText = "";
+
+    const optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+
+    q.o.forEach((option, index) => {
+        const btn = document.createElement("button");
+        btn.innerText = option;
+        btn.className = "option";
+        btn.onclick = () => chooseAnswer(index);
+        optionsDiv.appendChild(btn);
+    });
+}
+
+function chooseAnswer(index) {
+    const reward = rewards[Math.floor(Math.random() * rewards.length)];
+    document.getElementById("rewardText").innerText = reward;
+}
+
+function nextQuestion() {
+    currentQuestion++;
+    if (currentQuestion < quizzes[currentCategory].length) {
+        loadQuestion();
+    } else {
+        document.getElementById("quizScreen").classList.add("hidden");
+        document.getElementById("endScreen").classList.remove("hidden");
+    }
+}
+</script>
+
+</body>
+</html>
